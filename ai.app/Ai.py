@@ -24,7 +24,7 @@ HTML_TEMPLATE = """
         }
         
         .typing-indicator span {
-            width: 8px;
+            inline-size: 8px;
             margin: 0 2px;
             background-color: #9ca3af;
             border-radius: 50%;
@@ -180,10 +180,38 @@ def generate_response(user_input):
     
     if user_input.lower() in ["hello", "hi", "hey"]:
         return "Hello there! How can I assist you today?"
-    elif user_input.lower() in ["bye", "goodbye"]:
-        return "Goodbye! Feel free to come back if you have more questions."
+    elif user_input.lower() in ["okay"]:
+        return "thanks you."
     elif "python" in user_input.lower():
         return "Python is a great programming language! Did you know it's named after Monty Python?"
+    elif user_input.lower() in [
+    "bye", "goodbye", "see you", "see ya", "farewell", "later",
+    "ciao", "adios", "take care", "peace", "quit", "exit", 
+    "end", "see you later", "talk to you later", "bye bye",
+    "catch you later", "so long", "signing off", "hasta la vista"
+]:
+        return random.choice([
+            "Goodbye! Feel free to come back if you have more questions.",
+            "See you soon! Take care.",
+            "Bye! Hope to chat again later.",
+            "Farewell, my friend.",
+            "Later! Wishing you a great day.",
+            "Take care! Until next time.",
+            "Goodbye! May your day be awesome.",
+            "It was nice chatting with you. See you around!",
+            "See you later, alligator 🐊.",
+            "Until we meet again, stay safe!",
+            "So long! Have a fantastic day.",
+            "Catch you later!",
+            "Bye-bye! Don’t forget to smile 😄.",
+            "Parting is such sweet sorrow… but see you soon!",
+            "Logging off… but my heart will miss you ❤️.",
+            "Thanks for stopping by! Come back anytime.",
+            "Goodbye! May success follow you everywhere.",
+            "Alright, time to say goodbye. Be well!",
+            "We’ll meet again on the data highway.",
+            "Safe travels, wherever you go!"
+        ])
     else:
         return random.choice(responses)
 
